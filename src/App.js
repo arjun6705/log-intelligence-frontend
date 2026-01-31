@@ -1,24 +1,20 @@
-import logo from './logo.svg';
-import './App.css';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import OverviewPage from "./pages/OverviewPage";
+import PatternsPage from "./pages/PatternsPage";
+
+const queryClient = new QueryClient();
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <QueryClientProvider client={queryClient}>
+      <div className="min-h-screen bg-gray-100">
+        <header className="bg-blue-600 text-white p-4 text-2xl">Log Intelligence Dashboard</header>
+        <main>
+          <OverviewPage />
+          <PatternsPage />
+        </main>
+      </div>
+    </QueryClientProvider>
   );
 }
 
